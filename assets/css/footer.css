@@ -245,3 +245,94 @@
   }
 
 }
+
+/* =========================================
+   LA JUNTA_ARCHIVE — FOOTER LEGAL COLUMN
+========================================= */
+
+.la-footer .la-footer__container {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 2fr)
+    repeat(3, minmax(0, 1fr));
+  column-gap: clamp(28px, 4vw, 72px);
+  row-gap: 48px;
+  align-items: start;
+}
+
+.la-footer .la-footer__brand,
+.la-footer .la-footer__column {
+  min-width: 0;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .la-footer .la-footer__container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+
+  .la-footer .la-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .la-footer .la-footer__container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 36px;
+  }
+
+  .la-footer .la-footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .la-footer .la-footer__column--legal {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================
+   LA JUNTA_ARCHIVE — COMPACT MOBILE FOOTER
+========================================= */
+
+@media (max-width: 600px) {
+
+  .la-footer {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .la-footer .la-footer__container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 28px;
+    align-items: start;
+  }
+
+  /* Brand occupies full first row */
+
+  .la-footer .la-footer__brand {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Remove unnecessary spacing */
+
+  .la-footer .la-footer__column {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  /* Legal below Explore and Connect */
+
+  .la-footer .la-footer__column--legal {
+    grid-column: 1 / -1;
+  }
+}
